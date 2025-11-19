@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tipzy — Calculadora de propinas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-1: #3B0F35;
+    --bg-2: #521F64;
+    --accent: #FF1AB3;
+    --accent-2: #FF4AD1;
+    --muted: #D6C9D9;
+    --glass: rgba(255,255,255,0.04);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0; font-family:"Montserrat",sans-serif;}
+  body{
+    background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    color:#fff; display:flex; align-items:flex-start; justify-content:center; padding:20px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:1100px;
+    display:grid;
+    grid-template-columns:1fr 380px;
+    gap:24px;
+  }
+
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.45);
+    border:1px solid rgba(255,255,255,0.03);
+  }
+
+  .brand{
+    display:inline-block;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#200018;
+    padding:8px 16px;
+    border-radius:999px;
+    font-weight:800;
+  }
+
+  h1{
+    font-family:"Playfair Display",serif;
+    font-size:48px;
+    margin:12px 0 6px;
+  }
+
+  p.lead{color:var(--muted); margin:0 0 18px;}
+
+  label{
+    display:block;
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:8px;
+  }
+
+  .input{
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:none;
+    background:var(--glass);
+    color:#fff;
+    font-size:16px;
+    margin-bottom:12px;
+    outline:none;
+  }
+
+  .row{display:flex; gap:12px;}
+  .col{flex:1;}
+
+  .tips{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:8px;
+  }
+
+  button.tip{
+    padding:10px 12px;
+    border-radius:10px;
+    border:none;
+    background:rgba(255,255,255,0.03);
+    color:#fff;
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  button.tip.active{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#200018;
+    box-shadow:0 12px 30px rgba(255,26,179,0.12);
+  }
+
+  .actions{display:flex; gap:12px; margin-top:8px;}
+
+  .btn{
+    flex:1;
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    font-weight:800;
+    cursor:pointer;
+  }
+
+  .btn.primary{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#200018;
+  }
+
+  .btn.ghost{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    color:var(--muted);
+  }
+
+  /* PHONE MOCKUP SIN IMAGEN */
+  .phone{
+    width:100%;
+    max-width:360px;
+    border-radius:28px;
+    overflow:hidden;
+    border:12px solid #1a0e1a;
+    background:#070507;
+    box-shadow:0 30px 80px rgba(0,0,0,0.55);
+  }
+
+  .hero{
+    height:80px; /* antes era imagen — ahora solo espacio limpio */
+    background:rgba(255,255,255,0.02);
+  }
+
+  .resultCard{
+    padding:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-top:1px solid rgba(255,255,255,0.03);
+  }
+
+  .resultRow{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 6px;
+    border-bottom:1px dashed rgba(255,255,255,0.02);
+  }
+
+  .label{color:var(--muted); font-size:13px;}
+  .value{font-weight:800;}
+
+  .resultBig{
+    margin-top:10px;
+    padding:12px;
+    text-align:center;
+    font-weight:900;
+    font-size:20px;
+    border-radius:10px;
+    background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:980px){
+    .wrap{grid-template-columns:1fr;}
+    h1{font-size:40px}
+  }
+  @media (max-width:520px){
+    h1{font-size:32px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- FORM -->
+  <div class="card">
+    <span class="brand">Tipzy</span>
+    <h1>Tipzy</h1>
+    <p class="lead">Divide cuentas, no amistades — rápido y sin líos.</p>
+
+    <label for="amount">Total del consumo ($)</label>
+    <input id="amount" class="input" type="number" min="0" step="0.01" placeholder="Ej: 42.50" />
+
+    <div class="row">
+      <div class="col">
+        <label for="people">Personas</label>
+        <input id="people" class="input" type="number" min="1" step="1" value="2" />
+      </div>
+
+      <div class="col">
+        <label>Propina</label>
+        <div class="tips">
+          <button type="button" class="tip" data-tip="10">10%</button>
+          <button type="button" class="tip" data-tip="15">15%</button>
+          <button type="button" class="tip" data-tip="20">20%</button>
+          <button type="button" id="btnCustom" class="tip" data-tip="custom">Personal</button>
+        </div>
+      </div>
+    </div>
+
+    <input id="custom" class="input" type="number" min="0" step="1" placeholder="Ingresa % (ej. 18)" style="display:none;" />
+
+    <div class="actions">
+      <button type="button" id="calc" class="btn primary">Calcular</button>
+      <button type="button" id="new" class="btn ghost">Nueva cuenta</button>
+    </div>
+  </div>
+
+  <!-- RESULTADOS -->
+  <div>
+    <div class="phone">
+      <div class="hero"></div>
+
+      <div class="resultCard" id="resultCard">
+        <div class="resultRow"><div class="label">Subtotal</div><div class="value" id="subVal">$0.00</div></div>
+        <div class="resultRow"><div class="label">Propina</div><div class="value" id="tipVal">$0.00 (0%)</div></div>
+        <div class="resultRow"><div class="label">Total</div><div class="value" id="totVal">$0.00</div></div>
+        <div class="resultRow"><div class="label">Por persona</div><div class="value" id="ppVal">$0.00</div></div>
+        <div class="resultBig" id="tipPercentView">Propina: 0%</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const amountEl = document.getElementById('amount');
+const peopleEl = document.getElementById('people');
+const tipButtons = Array.from(document.querySelectorAll('.tip'));
+const btnCustom = document.getElementById('btnCustom');
+const customEl = document.getElementById('custom');
+const btnCalc = document.getElementById('calc');
+const btnNew = document.getElementById('new');
+
+const subVal = document.getElementById('subVal');
+const tipVal = document.getElementById('tipVal');
+const totVal = document.getElementById('totVal');
+const ppVal = document.getElementById('ppVal');
+const tipPercentView = document.getElementById('tipPercentView');
+
+let currentTip = 0;
+
+function fmt(n){ return '$' + Number(n).toFixed(2); }
+function round2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+
+(function setDefault(){
+  const def = tipButtons.find(b => b.dataset.tip === '15');
+  if(def){ def.classList.add('active'); currentTip = 15; tipPercentView.textContent = 'Propina: 15%'; }
+})();
+
+tipButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.dataset.tip === 'custom') {
+      customEl.style.display = 'block';
+      customEl.focus();
+      tipButtons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      currentTip = Number(customEl.value) || 0;
+      renderTipUI();
+      return;
+    }
+
+    tipButtons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    customEl.style.display = 'none';
+    customEl.value = '';
+    currentTip = Number(btn.dataset.tip) || 0;
+    renderTipUI();
+  });
+});
+
+customEl.addEventListener('input', () => {
+  currentTip = Number(customEl.value) || 0;
+  renderTipUI();
+});
+
+function calculate(){
+  const amount = parseFloat(amountEl.value);
+  if (isNaN(amount) || amount < 0) { alert('Ingresa un monto válido.'); return; }
+
+  const people = Math.max(1, parseInt(peopleEl.value) || 1);
+  const tipPercent = Number(currentTip) || 0;
+
+  const tipAmount = round2(amount * (tipPercent / 100));
+  const total = round2(amount + tipAmount);
+  const perPerson = round2(total / people);
+
+  subVal.textContent = fmt(amount);
+  tipVal.textContent = fmt(tipAmount) + ` (${tipPercent}%)`;
+  totVal.textContent = fmt(total);
+  ppVal.textContent = fmt(perPerson);
+  tipPercentView.textContent = `Propina: ${tipPercent}%`;
+}
+
+function renderTipUI(){
+  tipPercentView.textContent = `Propina: ${Number(currentTip) || 0}%`;
+}
+
+btnCalc.addEventListener('click', calculate);
+btnNew.addEventListener('click', () => location.reload());
+</script>
+
+</body>
+</html>
